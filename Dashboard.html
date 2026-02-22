@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<form method="POST" class="mb-4">
+    <input name="amount" type="number" step="0.01" class="form-control mb-2" placeholder="Amount" required>
+    <input name="category" class="form-control mb-2" placeholder="Category" required>
+    <input name="description" class="form-control mb-2" placeholder="Description">
+    <button class="btn btn-success">Add Expense</button>
+</form>
+<table class="table table-bordered">
+    <tr><th>Amount</th><th>Category</th><th>Description</th><th>Delete</th></tr>
+    {% for expense in expenses %}
+    <tr>
+        <td>{{ expense.amount }}</td>
+        <td>{{ expense.category }}</td>
+        <td>{{ expense.description }}</td>
+        <td><a href="/delete/{{ expense.id }}" class="btn btn-danger btn-sm">X</a></td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="/logout" class="btn btn-secondary">Logout</a>
+{% endblock %}
